@@ -73,6 +73,8 @@ services:
     build:
       context: ./web
       dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api/v1
     restart: unless-stopped
     depends_on:
       - backend
