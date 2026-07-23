@@ -1,0 +1,32 @@
+import prisma from '../config/prisma';
+
+export default prisma;
+
+export const User = prisma.user;
+export const Category = prisma.category;
+export const SubCategory = prisma.subCategory;
+export const Service = prisma.service;
+export const AddOn = prisma.addOn;
+export const Employee = prisma.employee;
+export const Booking = prisma.booking;
+export const BookingAddOn = prisma.bookingAddOn;
+export const Coupon = prisma.coupon;
+export const Offer = prisma.offer;
+export const Review = prisma.review;
+export const Payment = prisma.payment;
+export const Invoice = prisma.invoice;
+export const Notification = prisma.notification;
+export const Area = prisma.area;
+export const Zone = prisma.zone;
+export const Blog = prisma.blog;
+export const Faq = prisma.faq;
+export const Testimonial = prisma.testimonial;
+export const ContactMessage = prisma.contactMessage;
+export const Setting = prisma.setting;
+export const ActivityLog = prisma.activityLog;
+export const Otp = prisma.otp;
+export const Wishlist = prisma.wishlist;
+export const Chat = prisma.chat;
+export const SubscriptionPlan = prisma.subscriptionPlan;
+export const UserSubscription = prisma.userSubscription;
+export const WalletTransaction = prisma.walletTransaction;

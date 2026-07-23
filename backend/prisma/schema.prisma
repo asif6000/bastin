@@ -1,0 +1,654 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String   @id @default(uuid())
+  name            String
+  email           String   @unique
+  phone           String   @unique
+  password        String
+  role            String   @default("customer")
+  avatar          String   @default("")
+  address         String   @default("")
+  city            String   @default("")
+  zone            String   @default("")
+  isActive        Boolean  @default(true) @map("is_active")
+  isEmailVerified Boolean  @default(false) @map("is_email_verified")
+  isPhoneVerified Boolean  @default(false) @map("is_phone_verified")
+  fcmToken        String   @default("") @map("fcm_token")
+  googleId        String   @default("") @map("google_id")
+  appleId         String   @default("") @map("apple_id")
+  refreshToken    String   @default("") @map("refresh_token")
+  wallet          Float    @default(0)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  employee         Employee?
+  bookings         Booking[]          @relation("CustomerBookings")
+  reviews          Review[]           @relation("CustomerReviews")
+  notifications    Notification[]
+  walletTx         WalletTransaction[]
+  payments         Payment[]
+  invoices         Invoice[]
+  wishlistItems    Wishlist[]
+  sentChats        Chat[]             @relation("SentChats")
+  receivedChats    Chat[]             @relation("ReceivedChats")
+  activityLogs     ActivityLog[]
+  subscriptions    UserSubscription[]
+  couponUsers      Coupon[]           @relation("CouponUsers")
+
+  @@index([city, zone])
+  @@index([role])
+  @@map("users")
+}
+
+model Category {
+  id           String       @id @default(uuid())
+  name         String       @unique
+  slug         String       @unique
+  description  String       @default("")
+  icon         String       @default("")
+  image        String       @default("")
+  isActive     Boolean      @default(true) @map("is_active")
+  displayOrder Int          @default(0) @map("display_order")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  subCategories SubCategory[]
+  services      Service[]
+  bookings      Booking[]
+  coupons       Coupon[]    @relation("CouponCategories")
+  offers        Offer[]     @relation("OfferCategories")
+
+  @@map("categories")
+}
+
+model SubCategory {
+  id           String   @id @default(uuid())
+  name         String
+  slug         String
+  description  String   @default("")
+  image        String   @default("")
+  isActive     Boolean  @default(true) @map("is_active")
+  displayOrder Int      @default(0) @map("display_order")
+  categoryId   String   @map("category_id")
+  category     Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@map("sub_categories")
+}
+
+model Service {
+  id              String   @id @default(uuid())
+  name            String
+  slug            String   @unique
+  description     String   @default("")
+  categoryId      String   @map("category_id")
+  subCategory     String   @default("") @map("sub_category")
+  price           Float
+  discountedPrice Float    @default(0) @map("discounted_price")
+  duration        Int
+  coverImage      String   @default("") @map("cover_image")
+  images          String   @default("[]")
+  tags            String   @default("[]")
+  features        String   @default("[]")
+  isActive        Boolean  @default(true) @map("is_active")
+  isPopular       Boolean  @default(false) @map("is_popular")
+  rating          Float    @default(0)
+  totalReviews    Int      @default(0) @map("total_reviews")
+  bookingCount    Int      @default(0) @map("booking_count")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  category   Category    @relation(fields: [categoryId], references: [id])
+  addOns     AddOn[]
+  bookings   Booking[]
+  reviews    Review[]
+  offers     Offer[]     @relation("OfferServices")
+  wishlists  Wishlist[]
+  coupons    Coupon[]    @relation("CouponServices")
+
+  @@index([categoryId, subCategory])
+  @@index([isActive, isPopular])
+  @@index([price])
+  @@map("services")
+}
+
+model AddOn {
+  id          String  @id @default(uuid())
+  name        String
+  price       Float
+  duration    Int
+  description String  @default("")
+  serviceId   String  @map("service_id")
+  service     Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@map("add_ons")
+}
+
+model Employee {
+  id          String   @id @default(uuid())
+  userId      String   @unique @map("user_id")
+  role        String
+  employeeId  String   @unique @map("employee_id")
+  salaryBase  Float    @default(0) @map("salary_base")
+  salaryOvertime  Float @default(0) @map("salary_overtime")
+  salaryBonus     Float @default(0) @map("salary_bonus")
+  salaryDeductions Float @default(0) @map("salary_deductions")
+  salaryTotal     Float @default(0) @map("salary_total")
+  skills      String   @default("[]")
+  isAvailable Boolean  @default(true) @map("is_available")
+  isActive    Boolean  @default(true) @map("is_active")
+  locLat      Float    @default(0) @map("loc_lat")
+  locLng      Float    @default(0) @map("loc_lng")
+  locUpdatedAt DateTime @default(now()) @map("loc_updated_at")
+  joiningDate DateTime @default(now()) @map("joining_date")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attendance Attendance[]
+  performance Performance[]
+  documents  EmployeeDocument[]
+  bookings   Booking[]
+  reviews    Review[]
+
+  @@index([role, isAvailable])
+  @@map("employees")
+}
+
+model Attendance {
+  id         String   @id @default(uuid())
+  employeeId String   @map("employee_id")
+  date       DateTime
+  status     String
+  checkIn    String   @default("") @map("check_in")
+  checkOut   String   @default("") @map("check_out")
+  notes      String   @default("")
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@map("attendance")
+}
+
+model Performance {
+  id                String @id @default(uuid())
+  employeeId        String @map("employee_id")
+  month             String
+  completedBookings Int    @default(0) @map("completed_bookings")
+  averageRating     Float  @default(0) @map("average_rating")
+  totalEarnings     Float  @default(0) @map("total_earnings")
+  feedback          String @default("")
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([month])
+  @@map("performance")
+}
+
+model EmployeeDocument {
+  id         String  @id @default(uuid())
+  employeeId String  @map("employee_id")
+  type       String
+  url        String
+  verified   Boolean @default(false)
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@map("employee_documents")
+}
+
+model Booking {
+  id               String   @id @default(uuid())
+  bookingNumber    String   @unique @map("booking_number")
+  customerId       String   @map("customer_id")
+  serviceId        String   @map("service_id")
+  categoryId       String   @map("category_id")
+  staffId          String?  @map("staff_id")
+  date             DateTime
+  timeStart        String   @map("time_start")
+  timeEnd          String   @map("time_end")
+  addrStreet       String   @map("addr_street")
+  addrCity         String   @map("addr_city")
+  addrZone         String   @map("addr_zone")
+  addrLandmark     String   @default("") @map("addr_landmark")
+  addrLat          Float    @default(0) @map("addr_lat")
+  addrLng          Float    @default(0) @map("addr_lng")
+  status           String   @default("pending")
+  priceBase        Float    @map("price_base")
+  priceAddOns      Float    @default(0) @map("price_addons")
+  priceDiscount    Float    @default(0) @map("price_discount")
+  priceTax         Float    @default(0) @map("price_tax")
+  priceTotal       Float    @map("price_total")
+  couponCode       String   @default("") @map("coupon_code")
+  couponDiscount   Float    @default(0) @map("coupon_discount")
+  couponType       String   @default("fixed") @map("coupon_type")
+  payMethod        String   @default("cod") @map("pay_method")
+  payStatus        String   @default("pending") @map("pay_status")
+  payTransactionId String   @default("") @map("pay_transaction_id")
+  payPaidAt        DateTime? @map("pay_paid_at")
+  invNumber        String   @default("") @map("inv_number")
+  invUrl           String   @default("") @map("inv_url")
+  invGeneratedAt   DateTime? @map("inv_generated_at")
+  ratingScore      Int      @default(0) @map("rating_score")
+  ratingReview     String   @default("") @map("rating_review")
+  ratingRatedAt    DateTime? @map("rating_rated_at")
+  notes            String   @default("")
+  cancellationReason String @default("") @map("cancellation_reason")
+  completedAt      DateTime? @map("completed_at")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  customer   User      @relation("CustomerBookings", fields: [customerId], references: [id])
+  service    Service   @relation(fields: [serviceId], references: [id])
+  category   Category  @relation(fields: [categoryId], references: [id])
+  staff      Employee? @relation(fields: [staffId], references: [id])
+  addOns     BookingAddOn[]
+  payments   Payment[]
+  invoices   Invoice[]
+  reviews    Review[]
+  chats      Chat[]
+
+  @@index([status, date])
+  @@index([customerId, status])
+  @@index([staffId, status])
+  @@index([createdAt])
+  @@index([payStatus])
+  @@map("bookings")
+}
+
+model BookingAddOn {
+  id        String  @id @default(uuid())
+  bookingId String  @map("booking_id")
+  name      String
+  price     Float
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@map("booking_add_ons")
+}
+
+model Coupon {
+  id                  String   @id @default(uuid())
+  code                String   @unique
+  description         String   @default("")
+  discountType        String   @map("discount_type")
+  discountValue       Float    @map("discount_value")
+  minOrderAmount      Float    @default(0) @map("min_order_amount")
+  maxDiscountAmount   Float    @default(0) @map("max_discount_amount")
+  startDate           DateTime @map("start_date")
+  endDate             DateTime @map("end_date")
+  usageLimit          Int      @default(0) @map("usage_limit")
+  usedCount           Int      @default(0) @map("used_count")
+  perUserLimit        Int      @default(1) @map("per_user_limit")
+  isActive            Boolean  @default(true) @map("is_active")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  applicableServices   Service[] @relation("CouponServices")
+  applicableCategories Category[] @relation("CouponCategories")
+  applicableUsers      User[]    @relation("CouponUsers")
+
+  @@index([isActive])
+  @@map("coupons")
+}
+
+model Offer {
+  id                 String   @id @default(uuid())
+  title              String
+  description        String   @default("")
+  type               String
+  image              String   @default("")
+  discountType       String   @map("discount_type")
+  discountValue      Float    @map("discount_value")
+  startDate          DateTime @map("start_date")
+  endDate            DateTime @map("end_date")
+  termsAndConditions String   @default("") @map("terms_and_conditions")
+  isActive           Boolean  @default(true) @map("is_active")
+  displayOrder       Int      @default(0) @map("display_order")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  services   Service[]  @relation("OfferServices")
+  categories Category[] @relation("OfferCategories")
+
+  @@index([isActive])
+  @@map("offers")
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  bookingId  String   @unique @map("booking_id")
+  serviceId  String   @map("service_id")
+  customerId String   @map("customer_id")
+  staffId    String?  @map("staff_id")
+  rating     Int
+  title      String   @default("")
+  review     String   @default("")
+  images     String   @default("[]")
+  isVerified Boolean  @default(false) @map("is_verified")
+  status     String   @default("pending")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  booking  Booking   @relation(fields: [bookingId], references: [id])
+  service  Service   @relation(fields: [serviceId], references: [id])
+  customer User      @relation("CustomerReviews", fields: [customerId], references: [id])
+  staff    Employee? @relation(fields: [staffId], references: [id])
+
+  @@index([serviceId, rating])
+  @@index([customerId, createdAt])
+  @@map("reviews")
+}
+
+model Payment {
+  id              String   @id @default(uuid())
+  bookingId       String?  @map("booking_id")
+  userId          String   @map("user_id")
+  amount          Float
+  currency        String   @default("BDT")
+  method          String
+  status          String   @default("pending")
+  transactionId   String?  @unique @map("transaction_id")
+  gatewayResponse String   @default("{}") @map("gateway_response")
+  refundAmount    Float    @default(0) @map("refund_amount")
+  refundReason    String   @default("") @map("refund_reason")
+  refundedAt      DateTime? @map("refunded_at")
+  metadata        String   @default("{}")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  booking Booking? @relation(fields: [bookingId], references: [id])
+  user    User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("payments")
+}
+
+model Invoice {
+  id              String   @id @default(uuid())
+  invoiceNumber   String   @unique @map("invoice_number")
+  bookingId       String   @map("booking_id")
+  customerId      String   @map("customer_id")
+  service         String
+  date            DateTime
+  amountBase      Float    @map("amount_base")
+  amountAddOns    Float    @default(0) @map("amount_addons")
+  amountDiscount  Float    @default(0) @map("amount_discount")
+  amountTax       Float    @default(0) @map("amount_tax")
+  amountTotal     Float    @map("amount_total")
+  paymentMethod   String   @map("payment_method")
+  paymentStatus   String   @default("pending") @map("payment_status")
+  pdfUrl          String   @default("") @map("pdf_url")
+  qrCode          String   @default("") @map("qr_code")
+  issuedAt        DateTime @default(now()) @map("issued_at")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  booking  Booking @relation(fields: [bookingId], references: [id])
+  customer User    @relation(fields: [customerId], references: [id])
+
+  @@index([customerId])
+  @@map("invoices")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  title     String
+  body      String
+  type      String   @default("system")
+  data      String   @default("{}")
+  isRead    Boolean  @default(false) @map("is_read")
+  isSent    Boolean  @default(false) @map("is_sent")
+  channel   String   @default("in_app")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, isRead, createdAt])
+  @@map("notifications")
+}
+
+model Area {
+  id        String   @id @default(uuid())
+  city      String   @unique
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  zones Zone[]
+
+  @@map("areas")
+}
+
+model Zone {
+  id              String  @id @default(uuid())
+  areaId          String  @map("area_id")
+  name            String
+  isActive        Boolean @default(true) @map("is_active")
+  lat             Float   @default(0)
+  lng             Float   @default(0)
+  deliveryCharge  Float   @default(0) @map("delivery_charge")
+  minOrderAmount  Float   @default(0) @map("min_order_amount")
+  estimatedTime   Int     @default(60) @map("estimated_time")
+
+  area Area @relation(fields: [areaId], references: [id], onDelete: Cascade)
+
+  @@map("zones")
+}
+
+model Blog {
+  id         String   @id @default(uuid())
+  title      String
+  slug       String   @unique
+  content    String
+  excerpt    String   @default("")
+  coverImage String   @default("") @map("cover_image")
+  author     String   @default("Admin")
+  tags       String   @default("[]")
+  category   String   @default("General")
+  status     String   @default("draft")
+  viewCount  Int      @default(0) @map("view_count")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@map("blogs")
+}
+
+model Faq {
+  id           String   @id @default(uuid())
+  question     String
+  answer       String
+  category     String   @default("General")
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([category])
+  @@map("faqs")
+}
+
+model Testimonial {
+  id           String   @id @default(uuid())
+  name         String
+  designation  String   @default("")
+  avatar       String   @default("")
+  content      String
+  rating       Int      @default(5)
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("testimonials")
+}
+
+model ContactMessage {
+  id           String   @id @default(uuid())
+  name         String
+  email        String
+  phone        String   @default("")
+  subject      String
+  message      String
+  isRead       Boolean  @default(false) @map("is_read")
+  status       String   @default("pending")
+  repliedAt    DateTime? @map("replied_at")
+  replyMessage String   @default("") @map("reply_message")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("contact_messages")
+}
+
+model Setting {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String
+  group       String   @default("general")
+  description String   @default("")
+  isPublic    Boolean  @default(false) @map("is_public")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([group])
+  @@map("settings")
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  action    String
+  entity    String
+  entityId  String   @map("entity_id")
+  details   String   @default("{}")
+  ipAddress String   @default("") @map("ip_address")
+  userAgent String   @default("") @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([action])
+  @@index([userId])
+  @@map("activity_logs")
+}
+
+model Otp {
+  id        String   @id @default(uuid())
+  phone     String   @default("")
+  email     String   @default("")
+  otp       String
+  purpose   String
+  expiresAt DateTime @map("expires_at")
+  isUsed    Boolean  @default(false) @map("is_used")
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([phone])
+  @@index([expiresAt])
+  @@map("otps")
+}
+
+model Wishlist {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  serviceId String   @map("service_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, serviceId])
+  @@map("wishlists")
+}
+
+model Chat {
+  id            String   @id @default(uuid())
+  bookingId     String?  @map("booking_id")
+  senderId      String   @map("sender_id")
+  senderModel   String   @map("sender_model")
+  receiverId    String   @map("receiver_id")
+  receiverModel String   @map("receiver_model")
+  message       String   @default("")
+  messageType   String   @default("text") @map("message_type")
+  attachment    String   @default("")
+  isRead        Boolean  @default(false) @map("is_read")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  booking Booking? @relation(fields: [bookingId], references: [id])
+  sender  User    @relation("SentChats", fields: [senderId], references: [id])
+  receiver User   @relation("ReceivedChats", fields: [receiverId], references: [id])
+
+  @@index([bookingId, createdAt])
+  @@index([senderId, receiverId])
+  @@map("chats")
+}
+
+model SubscriptionPlan {
+  id           String   @id @default(uuid())
+  name         String
+  description  String   @default("")
+  price        Float
+  duration     Int
+  durationUnit String   @default("month") @map("duration_unit")
+  features     String   @default("[]")
+  isActive     Boolean  @default(true) @map("is_active")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  subscriptions UserSubscription[]
+
+  @@map("subscription_plans")
+}
+
+model UserSubscription {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  planId     String   @map("plan_id")
+  startDate  DateTime @map("start_date")
+  endDate    DateTime @map("end_date")
+  status     String   @default("active")
+  autoRenew  Boolean  @default(false) @map("auto_renew")
+  paymentId  String   @default("") @map("payment_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user User             @relation(fields: [userId], references: [id])
+  plan SubscriptionPlan @relation(fields: [planId], references: [id])
+
+  @@index([userId])
+  @@map("user_subscriptions")
+}
+
+model WalletTransaction {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  type           String
+  amount         Float
+  balanceBefore  Float    @map("balance_before")
+  balanceAfter   Float    @map("balance_after")
+  description    String
+  reference      String   @default("")
+  referenceModel String   @default("") @map("reference_model")
+  status         String   @default("completed")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([type, status])
+  @@map("wallet_transactions")
+}

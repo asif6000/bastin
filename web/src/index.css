@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252;
+    --foreground: 2 6 23;
+    --card: 255 255 255;
+    --card-foreground: 2 6 23;
+    --primary: 37 99 235;
+    --primary-foreground: 255 255 255;
+    --secondary: 15 23 42;
+    --secondary-foreground: 255 255 255;
+    --accent: 16 185 129;
+    --accent-foreground: 255 255 255;
+    --muted: 241 245 249;
+    --muted-foreground: 100 116 139;
+    --border: 226 232 240;
+    --ring: 37 99 235;
+    --radius: 1rem;
+  }
+  .dark {
+    --background: 2 6 23;
+    --foreground: 248 250 252;
+    --card: 15 23 42;
+    --card-foreground: 248 250 252;
+    --primary: 59 130 246;
+    --primary-foreground: 255 255 255;
+    --secondary: 30 41 59;
+    --secondary-foreground: 248 250 252;
+    --accent: 52 211 153;
+    --accent-foreground: 2 6 23;
+    --muted: 30 41 59;
+    --muted-foreground: 148 163 184;
+    --border: 30 41 59;
+    --ring: 59 130 246;
+  }
+  * {
+    @apply border-[rgb(var(--border))];
+  }
+  body {
+    @apply bg-[rgb(var(--background))] text-[rgb(var(--foreground))] font-sans;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-soft;
+  }
+  .glass-dark {
+    @apply bg-secondary-900/70 backdrop-blur-xl border border-secondary-700/30 shadow-soft;
+  }
+  .card-premium {
+    @apply bg-card rounded-3xl shadow-soft border border-secondary-100 p-6;
+  }
+  .card-premium-dark {
+    @apply bg-dark-card rounded-3xl shadow-soft border border-dark-border p-6;
+  }
+  .gradient-primary {
+    @apply bg-gradient-to-br from-primary-500 to-primary-700;
+  }
+  .gradient-accent {
+    @apply bg-gradient-to-br from-accent-400 to-accent-600;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent;
+  }
+  .shimmer-bg {
+    background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.3) 50%, transparent 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  .input-premium {
+    @apply w-full rounded-2xl border border-secondary-200 bg-white px-4 py-3 text-sm transition-all duration-200 placeholder:text-secondary-400 hover:border-primary-300 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 focus:outline-none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgb(203 213 225);
+    border-radius: 8px;
+  }
+  .grid-cols-auto-fill {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Calendar overrides */
+.rdp {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: #2563EB;
+  --rdp-background-color: #EFF6FF;
+  --rdp-accent-color-dark: #3B82F6;
+  --rdp-background-color-dark: #1E3A8A;
+  --rdp-outline: none;
+  --rdp-outline-selected: none;
+}
+
+/* Gradient Animation */
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient {
+  animation: gradient 4s ease infinite;
+  background-size: 200% 200%;
+}
+
+/* Safe area for mobile */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(203 213 225);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(148 163 184);
+}
