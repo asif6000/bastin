@@ -7,24 +7,24 @@ import { BookingTimeline } from '@/components/shared/BookingTimeline';
 import { formatCurrency } from '@/lib/utils';
 import { ChevronLeft, User, Calendar, Clock, MapPin, Phone, Mail, FileText, Star } from 'lucide-react';
 
-const booking = {
-  id: 'b1', booking_code: 'BK-001',
-  customer: { name: 'John Doe', email: 'john@example.com', phone: '+1 555-0000' },
-  service: { name: 'AC Installation & Repair', duration: 60, price: 999 },
-  status: 'in_progress' as const,
-  scheduled_date: '2024-01-15',
-  scheduled_time: '10:00',
-  address: { address_line: '123 Main St, Apt 4B', city: 'New York', pincode: '10001' },
-  subtotal: 999, tax: 50, total: 1049, payment_method: 'card',
-  add_ons: [{ name: 'Deep Cleaning', price: 299 }],
-  created_at: '2024-01-14T10:00:00Z',
-  employee: { name: 'Mike Johnson', role: 'Technician', phone: '+1 555-1234' },
-  rating: null,
-};
+const booking = null as { id: string; booking_code: string; customer: { name: string; email: string; phone: string }; service: { name: string; duration: number; price: number }; status: 'in_progress' | 'completed' | 'pending' | 'cancelled'; scheduled_date: string; scheduled_time: string; address: { address_line: string; city: string; pincode: string }; subtotal: number; tax: number; total: number; payment_method: string; add_ons: { name: string; price: number }[]; created_at: string; employee: { name: string; role: string; phone: string }; rating: number | null } | null;
 
 export default function BookingDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+
+  if (!booking) {
+    return (
+      <div className="space-y-6">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+          <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-secondary-500 hover:text-secondary-700 mb-4">
+            <ChevronLeft className="h-4 w-4" /> Back
+          </button>
+          <div className="text-center py-20 text-secondary-400">Booking not found</div>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

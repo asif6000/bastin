@@ -12,10 +12,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Faq } from '@/types';
 
-const faqs: Faq[] = [
-  { id: 'f1', question: 'How do I book a service?', answer: 'Simply browse services, select one, choose date/time, and complete booking.', category: 'Booking', display_order: 1, is_active: true },
-  { id: 'f2', question: 'Can I cancel?', answer: 'Yes, up to 2 hours before scheduled time.', category: 'Booking', display_order: 2, is_active: true },
-];
+const faqs: Faq[] = [];
 
 export default function FaqPage() {
   const [data, setData] = useState(faqs);

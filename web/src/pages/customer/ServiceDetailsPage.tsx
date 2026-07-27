@@ -163,20 +163,9 @@ export default function ServiceDetailsPage() {
   const reviews: Review[] = reviewsData?.data || [];
   const relatedServices: Service[] = relatedData?.data || [];
 
-  const faqItems = [
-    { value: '1', title: 'How long does it take?', content: `Standard service takes approximately ${service?.duration || 60} minutes. Our team works efficiently to minimize disruption.` },
-    { value: '2', title: 'Do you provide materials?', content: 'We bring all necessary tools. Special materials may need to be provided by the customer.' },
-    { value: '3', title: 'Is there a warranty?', content: 'Yes, we offer a warranty on all our work. Duration varies by service type.' },
-    { value: '4', title: 'Can I reschedule?', content: 'Yes, you can reschedule up to 2 hours before the appointment at no extra cost.' },
-    { value: '5', title: 'What areas do you cover?', content: 'We cover all major areas. Enter your location during booking to check availability.' },
-  ];
+  const faqItems: { value: string; title: string; content: string }[] = [];
 
-  const highlights = [
-    { icon: Shield, label: 'Certified Technicians', desc: 'Background checked & trained' },
-    { icon: Clock, label: 'Fast Service', desc: 'Same-day availability' },
-    { icon: RefreshCw, label: 'Free Reservice', desc: 'If not 100% satisfied' },
-    { icon: MessageCircle, label: '24/7 Support', desc: 'Always here to help' },
-  ];
+  const highlights: { icon: React.ComponentType<{ className?: string }>; label: string; desc: string }[] = [];
 
   const handleShare = async () => {
     if (!service) return;

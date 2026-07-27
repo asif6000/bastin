@@ -27,6 +27,7 @@ export const PAYMENT_METHOD = {
   SSLCOMMERZ: 'sslcommerz',
   BKASH: 'bkash',
   NAGAD: 'nagad',
+  RAZORPAY: 'razorpay',
   WALLET: 'wallet',
   COD: 'cod',
 } as const;

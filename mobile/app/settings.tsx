@@ -175,6 +175,13 @@ export default function SettingsScreen() {
           { icon: 'translate', label: 'Language', right: <Text style={[styles.valueText, { color: colors.textSecondary }]}>English</Text> },
         ])}
 
+        {renderSection('SUPPORT', [
+          { icon: 'help-circle-outline', label: 'Help Center', onPress: () => router.push('/support') },
+          { icon: 'file-document-outline', label: 'Terms & Conditions', onPress: () => router.push('/terms') },
+          { icon: 'shield-check-outline', label: 'Privacy Policy', onPress: () => router.push('/privacy') },
+          { icon: 'information-outline', label: 'About Us', onPress: () => router.push('/about') },
+        ])}
+
         {renderSection('ABOUT', [
           { icon: 'information-outline', label: 'App Version', right: <Text style={[styles.valueText, { color: colors.textSecondary }]}>{APP_VERSION}</Text> },
           { icon: 'delete-outline', label: 'Delete Account', onPress: handleDeleteAccount },

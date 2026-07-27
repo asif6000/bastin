@@ -83,6 +83,9 @@ export default function RootLayout() {
             <Stack.Screen name="invoices" />
             <Stack.Screen name="invoice/[id]" />
             <Stack.Screen name="support" />
+            <Stack.Screen name="terms" />
+            <Stack.Screen name="privacy" />
+            <Stack.Screen name="about" />
             <Stack.Screen name="review/[id]" />
             <Stack.Screen name="wishlist" />
             <Stack.Screen name="settings" />

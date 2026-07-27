@@ -9,12 +9,7 @@ import { PageTransition } from '@/components/shared/PageTransition';
 import { MessageSquare, Phone, MessageCircle, Mail, Send } from 'lucide-react';
 import { toast } from 'sonner';
 
-const faqs = [
-  { q: 'How do I book a service?', a: 'Simply browse our services, select the one you need, choose a date and time, and complete the booking.' },
-  { q: 'Can I cancel a booking?', a: 'Yes, you can cancel a booking up to 2 hours before the scheduled time without any charge.' },
-  { q: 'What payment methods are accepted?', a: 'We accept credit/debit cards, bKash, Nagad, SSLCommerz, and cash on delivery.' },
-  { q: 'How are service professionals verified?', a: 'All our professionals undergo background checks, skill assessments, and training before joining.' },
-];
+const faqs: { q: string; a: string }[] = [];
 
 export default function SupportPage() {
   const [subject, setSubject] = useState('');

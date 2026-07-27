@@ -13,12 +13,7 @@ import { Star, Plus, Star as StarIcon, Camera, MessageSquare } from 'lucide-reac
 import { toast } from 'sonner';
 import type { Review } from '@/types';
 
-const initialReviews: Review[] = [
-  { id: 'r1', booking_id: 'b1', customer_id: 'c1', rating: 5, comment: 'Excellent service! The technician was very professional and completed the work quickly.', created_at: '2024-01-15', customer: { id: 'c1', name: 'John Doe', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' } },
-  { id: 'r2', booking_id: 'b2', customer_id: 'c1', rating: 4, comment: 'Good service, arrived on time.', created_at: '2024-01-10', customer: { id: 'c1', name: 'John Doe', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' } },
-  { id: 'r3', booking_id: 'b3', customer_id: 'c1', rating: 5, comment: 'Amazing quality work. The team was very thorough and left everything spotless. Will definitely book again!', created_at: '2024-02-05', customer: { id: 'c1', name: 'John Doe', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' } },
-  { id: 'r4', booking_id: 'b4', customer_id: 'c1', rating: 3, comment: 'Decent service but there was a slight delay in arrival. The work itself was good.', created_at: '2024-02-20', customer: { id: 'c1', name: 'John Doe', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' } },
-];
+const initialReviews: Review[] = [];
 
 const ITEMS_PER_PAGE = 3;
 

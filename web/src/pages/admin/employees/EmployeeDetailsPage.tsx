@@ -8,10 +8,7 @@ import { formatCurrency } from '@/lib/utils';
 import { ChevronLeft, Mail, Phone, Star, Briefcase, DollarSign, Award } from 'lucide-react';
 import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
 
-const performanceData = [
-  { metric: 'Quality', value: 95 }, { metric: 'Punctuality', value: 90 }, { metric: 'Speed', value: 85 },
-  { metric: 'Communication', value: 92 }, { metric: 'Cleanliness', value: 88 },
-];
+const performanceData: { metric: string; value: number }[] = [];
 
 export default function EmployeeDetailsPage() {
   const { id } = useParams();

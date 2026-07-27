@@ -9,10 +9,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { Download, DollarSign, CalendarCheck, Users, UserCog } from 'lucide-react';
 import { toast } from 'sonner';
 
-const monthlyRevenue = [
-  { month: 'Jan', revenue: 45000, bookings: 320 }, { month: 'Feb', revenue: 52000, bookings: 380 },
-  { month: 'Mar', revenue: 48000, bookings: 340 }, { month: 'Apr', revenue: 61000, bookings: 420 },
-];
+const monthlyRevenue: { month: string; revenue: number; bookings: number }[] = [];
 
 export default function ReportsPage() {
   const [tab, setTab] = useState('revenue');

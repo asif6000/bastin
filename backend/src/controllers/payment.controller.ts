@@ -120,6 +120,115 @@ export const createSslCommerzPayment = async (req: AuthRequest, res: Response): 
   }
 };
 
+export const createRazorpayPayment = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const { bookingId } = req.body;
+
+    const booking = await prisma.booking.findUnique({
+      where: { id: bookingId },
+      include: {
+        customer: { select: { name: true, email: true, phone: true } },
+        service: { select: { name: true } },
+      },
+    });
+    if (!booking) {
+      sendError(res, 'Booking not found', 404);
+      return;
+    }
+
+    if (booking.customerId !== req.user!.id) {
+      sendError(res, 'Access denied', 403);
+      return;
+    }
+
+    const razorpay = (await import('../config/razorpay')).default;
+
+    const amountInPaise = Math.round(booking.priceTotal * 100);
+    const receipt = `rcpt_${booking.bookingNumber}_${Date.now()}`;
+
+    const order = await razorpay.orders.create({
+      amount: amountInPaise,
+      currency: 'INR',
+      receipt,
+      notes: {
+        bookingId: booking.id,
+        bookingNumber: booking.bookingNumber,
+        userId: req.user!.id,
+      },
+    });
+
+    await prisma.payment.create({
+      data: {
+        bookingId: booking.id,
+        userId: req.user!.id,
+        amount: booking.priceTotal,
+        currency: 'INR',
+        method: 'razorpay',
+        status: 'pending',
+        transactionId: order.id,
+        gatewayResponse: JSON.stringify(order),
+      },
+    });
+
+    sendSuccess(res, {
+      orderId: order.id,
+      amount: order.amount,
+      currency: order.currency,
+      keyId: process.env.RAZORPAY_KEY_ID,
+      customerName: booking.customer.name,
+      customerEmail: booking.customer.email,
+      customerPhone: booking.customer.phone,
+    }, 'Razorpay order created');
+  } catch (error: any) {
+    logger.error(`Razorpay payment error: ${error.message}`);
+    sendError(res, error.message);
+  }
+};
+
+export const verifyRazorpayPayment = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+
+    const crypto = await import('crypto');
+    const expectedSignature = crypto
+      .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET || '')
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+      .digest('hex');
+
+    if (expectedSignature !== razorpay_signature) {
+      sendError(res, 'Invalid payment signature', 400);
+      return;
+    }
+
+    await prisma.payment.updateMany({
+      where: { transactionId: razorpay_order_id },
+      data: {
+        status: 'completed',
+        transactionId: razorpay_payment_id,
+        gatewayResponse: JSON.stringify({ razorpay_order_id, razorpay_payment_id, razorpay_signature }),
+      },
+    });
+
+    const payment = await prisma.payment.findFirst({ where: { transactionId: razorpay_payment_id } });
+
+    if (payment?.bookingId) {
+      await prisma.booking.update({
+        where: { id: payment.bookingId },
+        data: {
+          payStatus: 'completed',
+          payTransactionId: razorpay_payment_id,
+          payPaidAt: new Date(),
+        },
+      });
+    }
+
+    sendSuccess(res, { status: 'completed', paymentId: razorpay_payment_id }, 'Razorpay payment verified');
+  } catch (error: any) {
+    logger.error(`Razorpay verification error: ${error.message}`);
+    sendError(res, error.message);
+  }
+};
+
 export const createBkashPayment = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { bookingId } = req.body;

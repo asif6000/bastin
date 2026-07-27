@@ -6,11 +6,7 @@ import { TicketPercent } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Coupon } from '@/types';
 
-const coupons: Coupon[] = [
-  { id: 'c1', code: 'WELCOME50', type: 'fixed', value: 500, min_order_amount: 1000, valid_from: '', valid_until: '2024-12-31', is_active: true, usage_count: 0 },
-  { id: 'c2', code: 'SUMMER20', type: 'percentage', value: 20, min_order_amount: 500, max_discount: 1000, valid_from: '', valid_until: '2024-08-31', is_active: true, usage_count: 0 },
-  { id: 'c3', code: 'FIRST100', type: 'fixed', value: 100, valid_from: '', valid_until: '2024-06-30', is_active: true, usage_count: 0 },
-];
+const coupons: Coupon[] = [];
 
 export default function CouponsPage() {
   return (

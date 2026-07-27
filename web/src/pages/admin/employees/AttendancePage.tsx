@@ -5,11 +5,7 @@ import { StatsCard } from '@/components/ui/stats-card';
 import { Badge } from '@/components/ui/badge';
 import { ChevronLeft, ChevronRight, CalendarDays, Clock, CheckCircle, XCircle } from 'lucide-react';
 
-const attendanceData: Record<number, string> = {
-  1: 'present', 2: 'present', 3: 'present', 4: 'absent', 5: 'present',
-  6: 'present', 7: 'present', 8: 'present', 9: 'late', 10: 'present',
-  11: 'present', 12: 'present', 13: 'present', 14: 'present',
-};
+const attendanceData: Record<number, string> = {};
 
 export default function AttendancePage() {
   const [currentDate, setCurrentDate] = useState(new Date());

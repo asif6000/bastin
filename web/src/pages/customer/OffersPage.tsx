@@ -5,12 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Gift, Sparkles, Zap } from 'lucide-react';
 import type { Offer } from '@/types';
 
-const offers: Offer[] = [
-  { id: '1', name: 'Summer Special - 20% Off', description: 'On all AC services', discount_type: 'percentage', discount_value: 20, valid_from: '', valid_until: '', is_active: true, image_url: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800' },
-  { id: '2', name: 'First Booking Discount', description: 'New customers get 15% off', discount_type: 'percentage', discount_value: 15, valid_from: '', valid_until: '', is_active: true, image_url: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800' },
-  { id: '3', name: 'Free Home Inspection', description: 'Free inspection worth $100 with maintenance package', discount_type: 'fixed', discount_value: 100, valid_from: '', valid_until: '', is_active: true, image_url: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800' },
-  { id: '4', name: 'Refer & Earn $10', description: 'Refer a friend and earn $10 credit', discount_type: 'fixed', discount_value: 10, valid_from: '', valid_until: '', is_active: true, image_url: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=800' },
-];
+const offers: Offer[] = [];
 
 export default function OffersPage() {
   return (

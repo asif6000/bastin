@@ -11,11 +11,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { City } from '@/types';
 
-const cities: City[] = [
-  { id: 'c1', name: 'New York', state: 'New York', is_active: true },
-  { id: 'c2', name: 'Los Angeles', state: 'California', is_active: true },
-  { id: 'c3', name: 'Chicago', state: 'Illinois', is_active: false },
-];
+const cities: City[] = [];
 
 export default function CitiesPage() {
   const [data, setData] = useState(cities);

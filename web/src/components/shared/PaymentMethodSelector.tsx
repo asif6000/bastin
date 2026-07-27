@@ -1,10 +1,11 @@
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
-import { CreditCard, Smartphone, Building2, Wallet, Banknote, Landmark } from 'lucide-react';
+import { CreditCard, Smartphone, Building2, Wallet, Banknote, Landmark, IndianRupee } from 'lucide-react';
 
 const paymentMethods = [
   { id: 'stripe', label: 'Credit/Debit Card', icon: CreditCard, description: 'Pay with Visa, Mastercard, Amex' },
   { id: 'sslcommerz', label: 'SSLCommerz', icon: Landmark, description: 'Secure online payment gateway' },
+  { id: 'razorpay', label: 'Razorpay', icon: IndianRupee, description: 'Pay with UPI, Net Banking, Cards' },
   { id: 'bkash', label: 'bKash', icon: Smartphone, description: 'Pay with bKash' },
   { id: 'nagad', label: 'Nagad', icon: Smartphone, description: 'Pay with Nagad' },
   { id: 'cod', label: 'Cash on Delivery', icon: Banknote, description: 'Pay when service is delivered' },

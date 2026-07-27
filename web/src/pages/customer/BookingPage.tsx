@@ -18,16 +18,7 @@ const steps = [
   { id: 4, title: 'Review', icon: CreditCard },
 ];
 
-const timeSlots = [
-  { time: '09:00', available: true },
-  { time: '10:00', available: true },
-  { time: '11:00', available: true },
-  { time: '12:00', available: true },
-  { time: '14:00', available: true },
-  { time: '15:00', available: true },
-  { time: '16:00', available: true },
-  { time: '17:00', available: false },
-];
+const timeSlots: { time: string; available: boolean }[] = [];
 
 export default function BookingPage() {
   const { serviceId } = useParams();

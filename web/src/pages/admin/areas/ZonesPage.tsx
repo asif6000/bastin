@@ -12,10 +12,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Zone } from '@/types';
 
-const zones: Zone[] = [
-  { id: 'z1', name: 'Downtown', city_id: 'c1', pincodes: ['10001', '10002', '10003'], is_active: true },
-  { id: 'z2', name: 'Upper East', city_id: 'c1', pincodes: ['10021', '10022'], is_active: true },
-];
+const zones: Zone[] = [];
 
 export default function ZonesPage() {
   const [data, setData] = useState(zones);

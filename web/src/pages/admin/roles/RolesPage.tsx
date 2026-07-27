@@ -10,11 +10,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { Plus, Pencil, Trash2, Shield } from 'lucide-react';
 import { toast } from 'sonner';
 
-const roles = [
-  { id: 'r1', name: 'Admin', permissions: ['all'], userCount: 3 },
-  { id: 'r2', name: 'Manager', permissions: ['bookings', 'customers', 'reports'], userCount: 5 },
-  { id: 'r3', name: 'Staff', permissions: ['bookings.read', 'services.read'], userCount: 12 },
-];
+const roles: { id: string; name: string; permissions: string[]; userCount: number }[] = [];
 
 const allPermissions = [
   'dashboard', 'bookings', 'customers', 'employees', 'services', 'categories',

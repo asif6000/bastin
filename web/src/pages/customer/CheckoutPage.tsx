@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -8,7 +8,14 @@ import { CouponCard } from '@/components/shared/CouponCard';
 import { formatCurrency } from '@/lib/utils';
 import { Lock, ChevronLeft } from 'lucide-react';
 import { toast } from 'sonner';
+import { paymentsApi } from '@/api/payments.api';
 import type { Coupon } from '@/types';
+
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
 
 export default function CheckoutPage() {
   const { bookingId } = useParams();
@@ -28,12 +35,59 @@ export default function CheckoutPage() {
     setAppliedCoupon({ id: 'c1', code: 'SAVE100', type: 'fixed', value: 100, valid_from: '', valid_until: '', is_active: true, usage_count: 10 });
   };
 
-  const handlePay = () => {
+  const handleRazorpayPayment = useCallback(async () => {
+    try {
+      const order = await paymentsApi.createRazorpayOrder({ bookingId: bookingId! });
+
+      const options = {
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'HomeServ',
+        description: `Booking Payment`,
+        order_id: order.orderId,
+        prefill: {
+          name: order.customerName,
+          email: order.customerEmail,
+          contact: order.customerPhone,
+        },
+        theme: { color: '#2563EB' },
+        handler: async (response: any) => {
+          await paymentsApi.verifyRazorpayPayment({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+          });
+          toast.success('Payment successful!');
+          navigate(`/booking-confirmation/${bookingId}`);
+        },
+        modal: {
+          ondismiss: () => {
+            setIsProcessing(false);
+          },
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.open();
+    } catch (error: any) {
+      toast.error(error?.message || 'Payment failed');
+      setIsProcessing(false);
+    }
+  }, [bookingId, navigate]);
+
+  const handlePay = async () => {
     if (!paymentMethod) {
       toast.error('Please select a payment method');
       return;
     }
     setIsProcessing(true);
+
+    if (paymentMethod === 'razorpay') {
+      await handleRazorpayPayment();
+      return;
+    }
+
     setTimeout(() => {
       toast.success('Payment successful!');
       navigate(`/booking-confirmation/${bookingId}`);

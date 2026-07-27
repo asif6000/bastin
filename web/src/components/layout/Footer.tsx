@@ -22,6 +22,7 @@ const quickLinks = [
   { label: 'Services', href: '/services' },
   { label: 'Categories', href: '/categories' },
   { label: 'Offers', href: '/offers' },
+  { label: 'About Us', href: '/about' },
 ];
 
 const services = [
@@ -34,6 +35,9 @@ const services = [
 
 const support = [
   { label: 'Help Center', href: '/support' },
+  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'About Us', href: '/about' },
 ];
 
 export function Footer() {
@@ -382,9 +386,15 @@ export function Footer() {
             &copy; {new Date().getFullYear()} HomeServ. All rights reserved.
           </Typography>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-            <Typography sx={{ color: 'rgba(148,163,184,1)', fontSize: '0.75rem' }}>
-              Privacy &bull; Terms &bull; Cookies
-            </Typography>
+            <Link component={RouterLink} to="/privacy" underline="hover" sx={{ color: 'rgba(148,163,184,1)', fontSize: '0.75rem', '&:hover': { color: 'white' } }}>
+              Privacy Policy
+            </Link>
+            <Link component={RouterLink} to="/terms" underline="hover" sx={{ color: 'rgba(148,163,184,1)', fontSize: '0.75rem', '&:hover': { color: 'white' } }}>
+              Terms of Service
+            </Link>
+            <Link component={RouterLink} to="/about" underline="hover" sx={{ color: 'rgba(148,163,184,1)', fontSize: '0.75rem', '&:hover': { color: 'white' } }}>
+              About Us
+            </Link>
           </Box>
         </Box>
       </Container>

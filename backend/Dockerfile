@@ -15,7 +15,7 @@ COPY package.json package-lock.json ./
 RUN npm install --omit=dev && npm install -g ts-node typescript
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/src ./src
+COPY --from=builder /app/src/seeds ./seeds
 COPY prisma ./prisma
 RUN npx prisma generate
 EXPOSE 5000

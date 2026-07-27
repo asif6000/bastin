@@ -1,63 +1,90 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import { io, Socket } from 'socket.io-client';
 
-const SOCKET_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:8000/ws';
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+
+let globalSocket: Socket | null = null;
+
+function getSocket(): Socket {
+  if (!globalSocket) {
+    const token = localStorage.getItem('access_token');
+    globalSocket = io(SOCKET_URL, {
+      auth: { token },
+      transports: ['websocket', 'polling'],
+      autoConnect: false,
+      reconnection: true,
+      reconnectionAttempts: 10,
+      reconnectionDelay: 1000,
+      reconnectionDelayMax: 5000,
+    });
+  }
+  return globalSocket;
+}
 
 interface UseSocketOptions {
-  onMessage?: (data: any) => void;
-  onConnect?: () => void;
-  onDisconnect?: () => void;
   enabled?: boolean;
 }
 
 export function useSocket(options: UseSocketOptions = {}) {
-  const { onMessage, onConnect, onDisconnect, enabled = true } = options;
-  const wsRef = useRef<WebSocket | null>(null);
+  const { enabled = true } = options;
   const [isConnected, setIsConnected] = useState(false);
-  const [lastMessage, setLastMessage] = useState<any>(null);
 
   useEffect(() => {
     if (!enabled) return;
 
-    const token = localStorage.getItem('access_token');
-    const wsUrl = token ? `${SOCKET_URL}?token=${token}` : SOCKET_URL;
+    const socket = getSocket();
 
-    const ws = new WebSocket(wsUrl);
-    wsRef.current = ws;
+    const onConnect = () => setIsConnected(true);
+    const onDisconnect = () => setIsConnected(false);
+    const onConnectError = () => setIsConnected(false);
 
-    ws.onopen = () => {
+    socket.on('connect', onConnect);
+    socket.on('disconnect', onDisconnect);
+    socket.on('connect_error', onConnectError);
+
+    if (!socket.connected) {
+      socket.connect();
+    } else {
       setIsConnected(true);
-      onConnect?.();
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        setLastMessage(data);
-        onMessage?.(data);
-      } catch {
-        setLastMessage(event.data);
-      }
-    };
-
-    ws.onclose = () => {
-      setIsConnected(false);
-      onDisconnect?.();
-    };
-
-    ws.onerror = () => {
-      setIsConnected(false);
-    };
+    }
 
     return () => {
-      ws.close();
+      socket.off('connect', onConnect);
+      socket.off('disconnect', onDisconnect);
+      socket.off('connect_error', onConnectError);
     };
   }, [enabled]);
 
-  const sendMessage = (data: any) => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) {
-      wsRef.current.send(JSON.stringify(data));
+  const emit = useCallback((event: string, data?: any) => {
+    const socket = getSocket();
+    if (socket.connected) {
+      socket.emit(event, data);
     }
-  };
+  }, []);
 
-  return { isConnected, lastMessage, sendMessage };
+  const on = useCallback((event: string, handler: (...args: any[]) => void) => {
+    const socket = getSocket();
+    socket.on(event, handler);
+    return () => {
+      socket.off(event, handler);
+    };
+  }, []);
+
+  const off = useCallback((event: string, handler?: (...args: any[]) => void) => {
+    const socket = getSocket();
+    socket.off(event, handler);
+  }, []);
+
+  return { isConnected, emit, on, off, socket: getSocket() };
+}
+
+export function refreshSocketToken() {
+  const token = localStorage.getItem('access_token');
+  if (globalSocket) {
+    globalSocket.auth = { token };
+    if (globalSocket.connected) {
+      globalSocket.disconnect();
+      globalSocket.connect();
+    }
+  }
 }

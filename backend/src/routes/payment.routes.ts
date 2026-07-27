@@ -6,6 +6,8 @@ import {
   createStripePayment,
   stripeWebhook,
   createSslCommerzPayment,
+  createRazorpayPayment,
+  verifyRazorpayPayment,
   createBkashPayment,
   createNagadPayment,
   createWalletPayment,
@@ -22,6 +24,8 @@ const paymentIntentSchema = z.object({
 router.post('/create-payment-intent', authenticate, validateBody(paymentIntentSchema), createStripePayment);
 router.post('/stripe-webhook', stripeWebhook);
 router.post('/sslcommerz', authenticate, validateBody(paymentIntentSchema), createSslCommerzPayment);
+router.post('/razorpay', authenticate, validateBody(paymentIntentSchema), createRazorpayPayment);
+router.post('/razorpay/verify', authenticate, verifyRazorpayPayment);
 router.post('/bkash', authenticate, validateBody(paymentIntentSchema), createBkashPayment);
 router.post('/nagad', authenticate, validateBody(paymentIntentSchema), createNagadPayment);
 router.post('/cod-confirm', authenticate, confirmPayment);
@@ -29,7 +33,7 @@ router.post('/wallet', authenticate, validateBody(paymentIntentSchema), createWa
 router.get('/methods', (req, res) => {
   res.json({
     success: true,
-    data: ['stripe', 'sslcommerz', 'bkash', 'nagad', 'wallet', 'cod'],
+    data: ['stripe', 'sslcommerz', 'razorpay', 'bkash', 'nagad', 'wallet', 'cod'],
   });
 });
 router.get('/history', authenticate, getPaymentHistory);

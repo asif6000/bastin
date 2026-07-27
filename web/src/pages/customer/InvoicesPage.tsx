@@ -8,13 +8,7 @@ import { FileText, Download, Printer, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Invoice } from '@/types';
 
-const initialInvoices: Invoice[] = [
-  { id: 'inv1', booking_id: 'b1', invoice_number: 'INV-2024-001', customer_id: 'c1', subtotal: 1499, discount: 0, tax: 75, total: 1574, status: 'paid', created_at: '2024-01-10', paid_at: '2024-01-10' },
-  { id: 'inv2', booking_id: 'b2', invoice_number: 'INV-2024-002', customer_id: 'c1', subtotal: 799, discount: 0, tax: 40, total: 839, status: 'unpaid', created_at: '2024-01-18' },
-  { id: 'inv3', booking_id: 'b3', invoice_number: 'INV-2024-003', customer_id: 'c1', subtotal: 2999, discount: 0, tax: 150, total: 3149, status: 'paid', created_at: '2024-01-25', paid_at: '2024-01-26' },
-  { id: 'inv4', booking_id: 'b4', invoice_number: 'INV-2024-004', customer_id: 'c1', subtotal: 4999, discount: 0, tax: 250, total: 5249, status: 'unpaid', created_at: '2024-02-01' },
-  { id: 'inv5', booking_id: 'b5', invoice_number: 'INV-2024-005', customer_id: 'c1', subtotal: 1299, discount: 0, tax: 65, total: 1364, status: 'unpaid', created_at: '2024-01-08' },
-];
+const initialInvoices: Invoice[] = [];
 
 const ITEMS_PER_PAGE = 4;
 

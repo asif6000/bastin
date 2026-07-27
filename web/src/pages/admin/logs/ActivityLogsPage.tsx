@@ -5,11 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { createColumnHelper } from '@tanstack/react-table';
 import type { ActivityLog } from '@/types';
 
-const logs: ActivityLog[] = [
-  { id: 'l1', user_id: 'u1', user: { id: 'u1', name: 'Admin User', email: '', phone: '', role: 'admin', is_active: true, created_at: '', updated_at: '' }, action: 'Booking Created', module: 'bookings', details: 'Created booking BK-001 for John Doe', ip_address: '192.168.1.1', created_at: '2024-01-15T10:00:00Z' },
-  { id: 'l2', user_id: 'u2', user: { id: 'u2', name: 'Manager', email: '', phone: '', role: 'admin', is_active: true, created_at: '', updated_at: '' }, action: 'Service Updated', module: 'services', details: 'Updated AC Repair pricing', ip_address: '192.168.1.2', created_at: '2024-01-15T09:30:00Z' },
-  { id: 'l3', user_id: 'u1', user: { id: 'u1', name: 'Admin User', email: '', phone: '', role: 'admin', is_active: true, created_at: '', updated_at: '' }, action: 'Staff Assigned', module: 'bookings', details: 'Assigned Mike J. to BK-002', ip_address: '192.168.1.1', created_at: '2024-01-14T15:00:00Z' },
-];
+const logs: ActivityLog[] = [];
 
 export default function ActivityLogsPage() {
   const [data] = useState(logs);

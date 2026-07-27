@@ -13,10 +13,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Subscription } from '@/types';
 
-const subscriptions: Subscription[] = [
-  { id: 's1', name: 'Basic Plan', price: 999, duration_days: 30, max_bookings: 5, features: ['5 bookings/month', 'Basic support', 'Email notifications'], is_active: true },
-  { id: 's2', name: 'Premium Plan', price: 2499, duration_days: 30, max_bookings: 15, features: ['15 bookings/month', 'Priority support', 'SMS & Email notifications', 'Free cancellation'], is_active: true },
-];
+const subscriptions: Subscription[] = [];
 
 export default function SubscriptionsPage() {
   const [data, setData] = useState(subscriptions);

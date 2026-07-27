@@ -14,10 +14,7 @@ import { Plus, Pencil, Trash2, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Testimonial } from '@/types';
 
-const testimonials: Testimonial[] = [
-  { id: 't1', customer_name: 'John Doe', rating: 5, comment: 'Excellent service! Very professional team.', is_featured: true, created_at: '2024-01-15' },
-  { id: 't2', customer_name: 'Jane Smith', rating: 4, comment: 'Great service, on time and quality work.', is_featured: true, created_at: '2024-01-10' },
-];
+const testimonials: Testimonial[] = [];
 
 export default function TestimonialsPage() {
   const [data, setData] = useState(testimonials);

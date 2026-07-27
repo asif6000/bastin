@@ -6,17 +6,9 @@ import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Send, Search } from 'lucide-react';
 
-const chats = [
-  { id: 'c1', name: 'John Doe', lastMessage: 'When will you arrive?', time: '2 min ago', unread: 2, online: true },
-  { id: 'c2', name: 'Jane Smith', lastMessage: 'Thank you for the service!', time: '1 hour ago', unread: 0, online: false },
-  { id: 'c3', name: 'Admin Support', lastMessage: 'Please check your schedule', time: '3 hours ago', unread: 0, online: true },
-];
+const chats: { id: string; name: string; lastMessage: string; time: string; unread: number; online: boolean }[] = [];
 
-const messages = [
-  { id: 'm1', from: 'them', text: 'Hi, when will you arrive?', time: '10:30 AM' },
-  { id: 'm2', from: 'me', text: 'I\'m on my way, should be there in 15 min', time: '10:32 AM' },
-  { id: 'm3', from: 'them', text: 'Perfect, see you soon!', time: '10:33 AM' },
-];
+const messages: { id: string; from: string; text: string; time: string }[] = [];
 
 export default function MessagesPage() {
   const [activeChat, setActiveChat] = useState('c1');

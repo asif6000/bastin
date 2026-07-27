@@ -5,11 +5,7 @@ import { Card } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/utils';
 import { ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 
-const transactions = [
-  { id: 't1', type: 'credit', amount: 245, description: 'AC Repair payment', date: '2024-01-15' },
-  { id: 't2', type: 'credit', amount: 180, description: 'Plumbing payment', date: '2024-01-14' },
-  { id: 't3', type: 'debit', amount: 500, description: 'Withdrawal', date: '2024-01-13' },
-];
+const transactions: { id: string; type: string; amount: number; description: string; date: string }[] = [];
 
 export default function WalletPage() {
   const navigate = useNavigate();

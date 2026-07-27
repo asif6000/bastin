@@ -10,11 +10,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { toast } from 'sonner';
 import type { Employee } from '@/types';
 
-const employees: Employee[] = [
-  { id: 'e1', name: 'Mike Johnson', email: 'mike@homeserv.com', phone: '+1 555-1234', role: 'technician', is_active: true, is_available: true, zone_ids: [], service_ids: [], completed_jobs: 142, rating: 4.9, total_earnings: 45000, created_at: '' },
-  { id: 'e2', name: 'Sarah Wilson', email: 'sarah@homeserv.com', phone: '+1 555-5678', role: 'technician', is_active: true, is_available: true, zone_ids: [], service_ids: [], completed_jobs: 128, rating: 4.8, total_earnings: 38000, created_at: '' },
-  { id: 'e3', name: 'Tom Brown', email: 'tom@homeserv.com', phone: '+1 555-9012', role: 'driver', is_active: true, is_available: false, zone_ids: [], service_ids: [], completed_jobs: 0, rating: 0, total_earnings: 0, created_at: '' },
-];
+const employees: Employee[] = [];
 
 export default function EmployeesPage() {
   const navigate = useNavigate();

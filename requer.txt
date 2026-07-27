@@ -1,0 +1,103 @@
+Act as a Senior Full Stack Developer and UI/UX Designer.
+
+Build only the following production-ready pages and integrations for my website. Do not add any extra pages or features beyond what is listed below.
+
+## Required Pages
+
+### 1. Terms & Conditions
+Create a complete legal Terms & Conditions page including:
+- Introduction
+- User Eligibility
+- Account Registration
+- Acceptable Use
+- Prohibited Activities
+- Payments & Billing
+- Refunds (if applicable)
+- Intellectual Property
+- Disclaimer
+- Limitation of Liability
+- Account Suspension & Termination
+- Governing Law
+- Contact Information
+
+### 2. Privacy Policy
+Create a complete Privacy Policy including:
+- Information We Collect
+- How We Use Data
+- Cookies & Tracking Technologies
+- Third-Party Services
+- Data Security
+- User Rights
+- Data Retention
+- Children's Privacy
+- GDPR & CCPA Compliance
+- Contact Information
+
+### 3. About Us
+Create a professional About page including:
+- Company Introduction
+- Mission
+- Vision
+- Our Services
+- Why Choose Us
+- Company Values
+- Team Section
+- Contact CTA
+
+### 4. Support
+Create a modern Support Center including:
+- Contact Form
+- Help Center
+- FAQ Section
+- Email Support
+- WhatsApp Support
+- Ticket Submission Form
+- Success & Error States
+- Responsive UI
+
+## Google Maps API Integration
+
+Implement Google Maps with:
+- Interactive Map
+- Business Location Marker
+- Places API
+- Address Autocomplete
+- Geocoding API
+- Directions API
+- Current Location Detection
+- Fully Responsive Design
+- Secure API Key using Environment Variables
+
+## Razorpay Payment Gateway
+
+Implement a complete production-ready Razorpay integration including:
+- Order Creation API
+- Secure Payment Checkout
+- Payment Verification
+- Signature Verification
+- Success Page
+- Failed Payment Page
+- Refund API Integration
+- Webhook Handling
+- Error Handling
+- Environment Variables
+- Production Security Best Practices
+
+## Technical Requirements
+
+- React + Vite + TypeScript
+- Tailwind CSS
+- Responsive Design
+- Dark/Light Mode Support
+- Clean & Modern UI
+- SEO Friendly
+- Accessibility (WCAG)
+- Reusable Components
+- TypeScript Strict Mode
+- Proper Folder Structure
+- Production-Ready Code
+- No Placeholder Content
+- No TODO Comments
+- Follow Industry Best Practices
+
+Generate complete frontend, backend, API routes, components, and configuration required for these pages and integrations only.

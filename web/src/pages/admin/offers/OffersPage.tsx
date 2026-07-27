@@ -13,10 +13,7 @@ import { Plus, Pencil, Trash2, Image } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Offer } from '@/types';
 
-const offers: Offer[] = [
-  { id: 'o1', name: 'Summer Special', description: '20% off on all AC services', discount_type: 'percentage', discount_value: 20, valid_from: '2024-06-01', valid_until: '2024-08-31', is_active: true },
-  { id: 'o2', name: 'First Booking', description: 'New customers get 15% off', discount_type: 'percentage', discount_value: 15, valid_from: '2024-01-01', valid_until: '2024-12-31', is_active: true },
-];
+const offers: Offer[] = [];
 
 export default function OffersPage() {
   const [data, setData] = useState(offers);

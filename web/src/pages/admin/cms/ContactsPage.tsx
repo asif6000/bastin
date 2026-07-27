@@ -9,10 +9,7 @@ import { Mail, Check, X } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Contact } from '@/types';
 
-const messages: Contact[] = [
-  { id: 'm1', name: 'John Doe', email: 'john@example.com', subject: 'Booking Issue', message: 'I cannot complete my booking. Please help.', status: 'pending', created_at: '2024-01-15' },
-  { id: 'm2', name: 'Jane Smith', email: 'jane@example.com', subject: 'Payment Question', message: 'How can I get a refund?', status: 'resolved', created_at: '2024-01-14' },
-];
+const messages: Contact[] = [];
 
 export default function ContactsPage() {
   const [data, setData] = useState(messages);

@@ -6,11 +6,7 @@ import { formatCurrency } from '@/lib/utils';
 import { createColumnHelper } from '@tanstack/react-table';
 import type { Payment } from '@/types';
 
-const payments: Payment[] = [
-  { id: 'p1', transaction_id: 'TXN-001', booking_id: 'b1', customer_id: 'c1', customer: { id: 'c1', name: 'John Doe', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' }, amount: 1049, method: 'card', status: 'success', created_at: '2024-01-15' },
-  { id: 'p2', transaction_id: 'TXN-002', booking_id: 'b2', customer_id: 'c2', customer: { id: 'c2', name: 'Jane Smith', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' }, amount: 629, method: 'wallet', status: 'success', created_at: '2024-01-14' },
-  { id: 'p3', transaction_id: 'TXN-003', booking_id: 'b3', customer_id: 'c3', customer: { id: 'c3', name: 'Bob Wilson', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' }, amount: 3149, method: 'cod', status: 'pending', created_at: '2024-01-13' },
-];
+const payments: Payment[] = [];
 
 export default function PaymentsPage() {
   const [data] = useState(payments);

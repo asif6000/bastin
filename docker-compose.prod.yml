@@ -1,4 +1,25 @@
 services:
+  traefik:
+    image: traefik:v3.3
+    restart: unless-stopped
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.tlschallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.email=admin@${DOMAIN:-basitn.com}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+      - "--log.level=INFO"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "letsencrypt_data:/letsencrypt"
+    networks:
+      - bastin
+
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -46,7 +67,7 @@ services:
       REDIS_URI: redis://redis:6379
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
-      CORS_ORIGIN: ${CORS_ORIGIN:-https://srv1790866.hstgr.cloud}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://${DOMAIN:-basitn.com}}
       CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
       CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY}
       CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET}
@@ -56,18 +77,19 @@ services:
       SMTP_USER: ${SMTP_USER}
       SMTP_PASS: ${SMTP_PASS}
       SMTP_FROM: ${SMTP_FROM}
-      APP_URL: ${APP_URL:-https://srv1790866.hstgr.cloud}
+      APP_URL: ${APP_URL:-https://${DOMAIN:-basitn.com}}
       APP_NAME: ${APP_NAME:-HomeServices}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY}
     networks:
       - bastin
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.bastin-api.rule=Host(`${DOMAIN:-srv1790866.hstgr.cloud}`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.bastin-api.rule=Host(`${DOMAIN:-basitn.com}`) && (PathPrefix(`/api`) || PathPrefix(`/socket.io`))"
       - "traefik.http.routers.bastin-api.entrypoints=websecure"
       - "traefik.http.routers.bastin-api.tls=true"
       - "traefik.http.routers.bastin-api.tls.certresolver=letsencrypt"
       - "traefik.http.services.bastin-api.loadbalancer.server.port=5000"
+
 
   web:
     build:
@@ -75,6 +97,7 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_URL: /api/v1
+        VITE_SOCKET_URL: https://${DOMAIN:-basitn.com}
     restart: unless-stopped
     depends_on:
       - backend
@@ -82,7 +105,7 @@ services:
       - bastin
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.bastin-web.rule=Host(`${DOMAIN:-srv1790866.hstgr.cloud}`)"
+      - "traefik.http.routers.bastin-web.rule=Host(`${DOMAIN:-basitn.com}`)"
       - "traefik.http.routers.bastin-web.entrypoints=websecure"
       - "traefik.http.routers.bastin-web.tls=true"
       - "traefik.http.routers.bastin-web.tls.certresolver=letsencrypt"
@@ -95,3 +118,4 @@ networks:
 volumes:
   postgres_data:
   redis_data:
+  letsencrypt_data:

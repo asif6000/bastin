@@ -14,10 +14,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Service } from '@/types';
 
-const services: Service[] = [
-  { id: '1', name: 'AC Installation', category_id: '1', sub_category_id: 's1', price: 1499, discounted_price: 999, duration: 60, image_urls: [], tags: ['AC', 'Installation'], is_active: true, rating: 4.8, review_count: 234, booking_count: 1200, created_at: '', description: 'Professional AC installation' },
-  { id: '2', name: 'Pipe Repair', category_id: '2', sub_category_id: 's3', price: 799, discounted_price: 599, duration: 45, image_urls: [], tags: ['Plumbing', 'Repair'], is_active: true, rating: 4.6, review_count: 189, booking_count: 890, created_at: '', description: 'Fix leaking pipes' },
-];
+const services: Service[] = [];
 
 export default function ServicesPage() {
   const [dialogOpen, setDialogOpen] = useState(false);

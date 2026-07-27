@@ -5,6 +5,9 @@ import { useAuthStore } from './store/authStore';
 import LoadingSpinner from './components/ui/loading-spinner';
 import NotFoundPage from './pages/shared/NotFoundPage';
 import ErrorPage from './pages/shared/ErrorPage';
+import AboutPage from './pages/shared/AboutPage';
+import TermsPage from './pages/shared/TermsPage';
+import PrivacyPage from './pages/shared/PrivacyPage';
 import ProtectedRoute from './middleware/ProtectedRoute';
 import RoleGuard from './middleware/RoleGuard';
 
@@ -229,6 +232,9 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route
             path="/support"
             element={

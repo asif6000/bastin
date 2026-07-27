@@ -12,10 +12,7 @@ import { Send, Bell } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Notification } from '@/types';
 
-const notifications: Notification[] = [
-  { id: 'n1', title: 'Welcome to HomeServ', body: 'Thank you for joining!', type: 'all', is_read: true, created_at: '2024-01-15' },
-  { id: 'n2', title: 'Maintenance Notice', body: 'System maintenance tonight', type: 'all', is_read: false, created_at: '2024-01-14' },
-];
+const notifications: Notification[] = [];
 
 export default function NotificationsPage() {
   const [data, setData] = useState(notifications);

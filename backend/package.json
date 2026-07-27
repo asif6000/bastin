@@ -30,6 +30,7 @@
     "pdfkit": "^0.13.0",
     "prisma": "^5.22.0",
     "qrcode": "^1.5.3",
+    "razorpay": "^2.9.8",
     "socket.io": "^4.7.2",
     "stripe": "^14.11.0",
     "twilio": "^5.0.0",

@@ -8,14 +8,7 @@ import { Bell, BellOff, CheckCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Notification } from '@/types';
 
-const initialNotifications: Notification[] = [
-  { id: 'n1', type: 'success', title: 'Booking Confirmed', body: 'Your AC installation has been confirmed for Jan 15 at 10:00 AM', is_read: false, created_at: '2024-01-10T08:00:00' },
-  { id: 'n2', type: 'info', title: 'Service Reminder', body: 'Your plumber will arrive in 30 minutes for pipe repair service', is_read: false, created_at: '2024-01-20T13:30:00' },
-  { id: 'n3', type: 'info', title: 'Payment Successful', body: 'Your payment of $1,499 for AC Installation was successful', is_read: true, created_at: '2024-01-09T12:00:00' },
-  { id: 'n4', type: 'success', title: 'Review Received', body: 'You received a 5-star review on your recent service!', is_read: true, created_at: '2024-01-08T10:00:00' },
-  { id: 'n5', type: 'info', title: 'New Offer Available', body: 'Summer Special: 20% off on all AC services. Limited time!', is_read: false, created_at: '2024-01-07T09:00:00' },
-  { id: 'n6', type: 'success', title: 'Referral Bonus', body: 'Your friend used your referral code. You earned $10 credit!', is_read: true, created_at: '2024-01-06T15:00:00' },
-];
+const initialNotifications: Notification[] = [];
 
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState(initialNotifications);

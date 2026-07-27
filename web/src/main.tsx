@@ -6,6 +6,7 @@ import App from './App';
 import { QueryProvider } from './providers/QueryProvider';
 import { ThemeProvider } from './providers/ThemeProvider';
 import { MuiThemeWrapper } from './providers/MuiThemeProvider';
+import { SocketProvider } from './providers/SocketProvider';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -14,16 +15,18 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <QueryProvider>
         <ThemeProvider>
           <MuiThemeWrapper>
-            <App />
-            <Toaster
-              position="top-right"
-              richColors
-              closeButton
-              toastOptions={{
-                duration: 4000,
-                className: 'rounded-2xl shadow-soft-lg border',
-              }}
-            />
+            <SocketProvider>
+              <App />
+              <Toaster
+                position="top-right"
+                richColors
+                closeButton
+                toastOptions={{
+                  duration: 4000,
+                  className: 'rounded-2xl shadow-soft-lg border',
+                }}
+              />
+            </SocketProvider>
           </MuiThemeWrapper>
         </ThemeProvider>
       </QueryProvider>

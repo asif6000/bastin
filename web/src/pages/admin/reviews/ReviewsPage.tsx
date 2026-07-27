@@ -9,10 +9,7 @@ import { Star, Check, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Review } from '@/types';
 
-const reviews: Review[] = [
-  { id: 'r1', booking_id: 'b1', customer_id: 'c1', customer: { id: 'c1', name: 'John Doe', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' }, rating: 5, comment: 'Excellent service! Very professional.', created_at: '2024-01-15' },
-  { id: 'r2', booking_id: 'b2', customer_id: 'c2', customer: { id: 'c2', name: 'Jane Smith', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' }, rating: 4, comment: 'Good service, but a bit late.', created_at: '2024-01-14' },
-];
+const reviews: Review[] = [];
 
 export default function ReviewsPage() {
   const [data, setData] = useState(reviews);

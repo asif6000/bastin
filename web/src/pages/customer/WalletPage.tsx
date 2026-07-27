@@ -19,14 +19,7 @@ interface Transaction {
   timestamp: string;
 }
 
-const transactions: Transaction[] = [
-  { id: 't1', type: 'credit', description: 'Payment received - AC Installation', amount: 1574, balance: 2574, timestamp: '2024-01-10T14:00:00' },
-  { id: 't2', type: 'debit', description: 'Withdrawal to Bank Account', amount: 500, balance: 1000, timestamp: '2024-01-08T10:00:00' },
-  { id: 't3', type: 'credit', description: 'Referral Bonus - Friend signed up', amount: 100, balance: 1500, timestamp: '2024-01-05T09:00:00' },
-  { id: 't4', type: 'debit', description: 'Payment for Deep Cleaning', amount: 3149, balance: 1400, timestamp: '2024-01-01T12:00:00' },
-  { id: 't5', type: 'credit', description: 'Refund - Cancelled Booking', amount: 799, balance: 4549, timestamp: '2023-12-28T16:00:00' },
-  { id: 't6', type: 'credit', description: 'Wallet Top-up', amount: 2000, balance: 3750, timestamp: '2023-12-20T11:00:00' },
-];
+const transactions: Transaction[] = [];
 
 const presetAmounts = [500, 1000, 2000, 5000];
 

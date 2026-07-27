@@ -12,10 +12,7 @@ import { Plus, Pencil, Trash2, Image } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Blog } from '@/types';
 
-const blogs: Blog[] = [
-  { id: 'b1', title: 'AC Maintenance Tips', slug: 'ac-maintenance-tips', content: 'How to maintain your AC...', excerpt: 'Keep your AC running efficiently', author_id: 'admin', is_published: true, created_at: '2024-01-10', updated_at: '' },
-  { id: 'b2', title: 'Plumbing Guide', slug: 'plumbing-guide', content: 'Common plumbing issues...', excerpt: 'Fix common plumbing problems', author_id: 'admin', is_published: true, created_at: '2024-01-08', updated_at: '' },
-];
+const blogs: Blog[] = [];
 
 export default function BlogsPage() {
   const [data, setData] = useState(blogs);

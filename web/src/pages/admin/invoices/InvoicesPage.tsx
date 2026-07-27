@@ -10,11 +10,7 @@ import { Download, Printer, Eye } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Invoice } from '@/types';
 
-const invoices: Invoice[] = [
-  { id: 'inv1', invoice_number: 'INV-2024-001', booking_id: 'b1', customer_id: 'c1', customer: { id: 'c1', name: 'John Doe', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' }, subtotal: 999, tax: 50, discount: 0, total: 1049, status: 'paid', created_at: '2024-01-15', paid_at: '2024-01-15' },
-  { id: 'inv2', invoice_number: 'INV-2024-002', booking_id: 'b2', customer_id: 'c2', customer: { id: 'c2', name: 'Jane Smith', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' }, subtotal: 599, tax: 30, discount: 0, total: 629, status: 'paid', created_at: '2024-01-14', paid_at: '2024-01-14' },
-  { id: 'inv3', invoice_number: 'INV-2024-003', booking_id: 'b3', customer_id: 'c3', customer: { id: 'c3', name: 'Bob Wilson', email: '', phone: '', role: 'customer', is_active: true, created_at: '', updated_at: '' }, subtotal: 2999, tax: 150, discount: 100, total: 3049, status: 'unpaid', created_at: '2024-01-13' },
-];
+const invoices: Invoice[] = [];
 
 export default function InvoicesPage() {
   const [data] = useState(invoices);

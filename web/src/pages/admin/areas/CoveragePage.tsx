@@ -10,11 +10,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 
-const coverage = [
-  { id: 'cv1', zone: 'Downtown', city: 'New York', pincode: '10001', status: 'active' },
-  { id: 'cv2', zone: 'Downtown', city: 'New York', pincode: '10002', status: 'active' },
-  { id: 'cv3', zone: 'Upper East', city: 'New York', pincode: '10021', status: 'inactive' },
-];
+const coverage: { id: string; zone: string; city: string; pincode: string; status: string }[] = [];
 
 export default function CoveragePage() {
   const [data, setData] = useState(coverage);

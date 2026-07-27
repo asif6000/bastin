@@ -13,19 +13,9 @@ import { servicesApi } from '@/api/services.api';
 import { miscApi } from '@/api/misc.api';
 import type { Category, Service, Offer, Review } from '@/types';
 
-const stats = [
-  { icon: Users, value: '5K+', label: 'Happy Customers', desc: 'Served across the city' },
-  { icon: BadgeCheck, value: '500+', label: 'Verified Pros', desc: 'Background checked' },
-  { icon: TrendingUp, value: '10K+', label: 'Services Done', desc: 'And counting' },
-  { icon: Star, value: '4.8', label: 'Avg Rating', desc: 'Customer satisfaction' },
-];
+const stats: { icon: React.ComponentType<{ className?: string }>; value: string; label: string; desc: string }[] = [];
 
-const benefits = [
-  { icon: ShieldCheck, title: 'Verified Professionals', desc: 'All pros are background checked and vetted' },
-  { icon: Zap, title: 'Instant Booking', desc: 'Book a service in under 60 seconds' },
-  { icon: Wind, title: 'Same-Day Service', desc: 'Get help when you need it most' },
-  { icon: Gauge, title: 'Satisfaction Guaranteed', desc: '100% money-back if not satisfied' },
-];
+const benefits: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }[] = [];
 
 const searchWords = ['AC Repair', 'Plumbing', 'Electrical', 'Cleaning', 'Painting'];
 

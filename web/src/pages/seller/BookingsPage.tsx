@@ -10,10 +10,7 @@ import { toast } from 'sonner';
 import { Calendar, Clock, MapPin, Check, X, Play, CheckCircle } from 'lucide-react';
 import type { Booking } from '@/types';
 
-const bookings: Booking[] = [
-  { id: 'b1', booking_code: 'BK-001', service_id: '1', customer_id: 'c1', customer: { id: 'c1', name: 'John Doe', email: '', phone: '+1 555-1111', role: 'customer', is_active: true, created_at: '', updated_at: '' }, status: 'pending', payment_status: 'paid', scheduled_date: '2024-01-15', scheduled_time: '10:00', address: { id: 'a1', user_id: 'c1', label: 'Home', address_line: '123 Main St', city: 'NY', pincode: '10001', is_default: true }, add_ons: [], coupon_discount: 0, subtotal: 999, tax: 50, total: 1049, payment_method: 'card', service: { id: '1', name: 'AC Repair', category_id: '1', price: 999, duration: 60, image_urls: [], tags: [], is_active: true, rating: 4.8, review_count: 100, booking_count: 500, created_at: '', description: '' }, created_at: '', updated_at: '' },
-  { id: 'b2', booking_code: 'BK-002', service_id: '2', customer_id: 'c2', customer: { id: 'c2', name: 'Jane Smith', email: '', phone: '+1 555-2222', role: 'customer', is_active: true, created_at: '', updated_at: '' }, status: 'confirmed', payment_status: 'paid', scheduled_date: '2024-01-15', scheduled_time: '14:00', address: { id: 'a2', user_id: 'c2', label: 'Office', address_line: '456 Park Ave', city: 'NY', pincode: '10002', is_default: false }, add_ons: [], coupon_discount: 0, subtotal: 599, tax: 30, total: 629, payment_method: 'wallet', service: { id: '2', name: 'Plumbing', category_id: '2', price: 599, duration: 45, image_urls: [], tags: [], is_active: true, rating: 4.6, review_count: 50, booking_count: 200, created_at: '', description: '' }, created_at: '', updated_at: '' },
-];
+const bookings: Booking[] = [];
 
 export default function BookingsPage() {
   const navigate = useNavigate();

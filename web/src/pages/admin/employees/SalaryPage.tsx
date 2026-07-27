@@ -8,11 +8,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { toast } from 'sonner';
 import type { Salary } from '@/types';
 
-const salaries: Salary[] = [
-  { id: 's1', employee_id: 'e1', employee: { id: 'e1', name: 'Mike Johnson', email: '', phone: '', role: 'technician', is_active: true, is_available: true, zone_ids: [], service_ids: [], completed_jobs: 142, rating: 4.9, total_earnings: 0, created_at: '' }, month: '2024-01', base_salary: 3500, commission: 700, bonus: 200, deductions: 200, total: 4200, status: 'paid', paid_at: '2024-01-31' },
-  { id: 's2', employee_id: 'e2', employee: { id: 'e2', name: 'Sarah Wilson', email: '', phone: '', role: 'technician', is_active: true, is_available: true, zone_ids: [], service_ids: [], completed_jobs: 128, rating: 4.8, total_earnings: 0, created_at: '' }, month: '2024-01', base_salary: 3200, commission: 600, bonus: 150, deductions: 150, total: 3800, status: 'paid', paid_at: '2024-01-31' },
-  { id: 's3', employee_id: 'e3', employee: { id: 'e3', name: 'Tom Brown', email: '', phone: '', role: 'driver', is_active: true, is_available: false, zone_ids: [], service_ids: [], completed_jobs: 0, rating: 0, total_earnings: 0, created_at: '' }, month: '2024-01', base_salary: 2500, commission: 0, bonus: 0, deductions: 0, total: 2500, status: 'pending' },
-];
+const salaries: Salary[] = [];
 
 export default function SalaryPage() {
   const [data, setData] = useState(salaries);

@@ -8,11 +8,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { Check, X } from 'lucide-react';
 import { toast } from 'sonner';
 
-const transactions = [
-  { id: 't1', user: 'John Doe', amount: 1000, type: 'credit', method: 'Card', status: 'completed', date: '2024-01-15' },
-  { id: 't2', user: 'Jane Smith', amount: 500, type: 'debit', method: 'Wallet', status: 'pending', date: '2024-01-14' },
-  { id: 't3', user: 'Mike Johnson', amount: 2000, type: 'withdrawal', method: 'Bank', status: 'pending', date: '2024-01-13' },
-];
+const transactions: { id: string; user: string; amount: number; type: string; method: string; status: string; date: string }[] = [];
 
 export default function WalletPage() {
   const [data, setData] = useState(transactions);

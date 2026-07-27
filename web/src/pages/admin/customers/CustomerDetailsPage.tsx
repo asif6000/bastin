@@ -7,21 +7,26 @@ import { Avatar } from '@/components/ui/avatar';
 import { formatCurrency } from '@/lib/utils';
 import { ChevronLeft, Mail, Phone, Calendar, DollarSign, Star, ShoppingBag } from 'lucide-react';
 
-const customer = {
-  name: 'John Doe', email: 'john@example.com', phone: '+1 555-1111', role: 'customer' as const,
-  total_bookings: 12, total_spent: 12450, avg_rating: 4.5,
-  created_at: '2024-01-01',
-};
+const customer = null as { name: string; email: string; phone: string; role: 'customer'; total_bookings: number; total_spent: number; avg_rating: number; created_at: string } | null;
 
-const bookings = [
-  { id: 'b1', service: 'AC Repair', status: 'completed' as const, date: '2024-01-15', amount: 1049 },
-  { id: 'b2', service: 'Plumbing', status: 'completed' as const, date: '2024-01-10', amount: 629 },
-  { id: 'b3', service: 'Deep Cleaning', status: 'pending' as const, date: '2024-01-20', amount: 3149 },
-];
+const bookings: { id: string; service: string; status: 'completed' | 'pending'; date: string; amount: number }[] = [];
 
 export default function CustomerDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+
+  if (!customer) {
+    return (
+      <div className="space-y-6">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+          <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-secondary-500 hover:text-secondary-700 mb-4">
+            <ChevronLeft className="h-4 w-4" /> Back
+          </button>
+          <div className="text-center py-20 text-secondary-400">Customer not found</div>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

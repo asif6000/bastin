@@ -13,10 +13,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Coupon } from '@/types';
 
-const coupons: Coupon[] = [
-  { id: 'c1', code: 'WELCOME50', type: 'fixed', value: 500, min_order_amount: 1000, max_discount: 500, valid_from: '2024-01-01', valid_until: '2024-12-31', usage_limit: 100, usage_count: 23, is_active: true },
-  { id: 'c2', code: 'SUMMER20', type: 'percentage', value: 20, min_order_amount: 500, max_discount: 1000, valid_from: '2024-06-01', valid_until: '2024-08-31', usage_limit: 50, usage_count: 12, is_active: true },
-];
+const coupons: Coupon[] = [];
 
 export default function CouponsPage() {
   const [data, setData] = useState(coupons);

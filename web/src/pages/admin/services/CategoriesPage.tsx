@@ -14,11 +14,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Category } from '@/types';
 
-const categories: Category[] = [
-  { id: '1', name: 'AC Repair', description: 'AC services', is_active: true, display_order: 1, service_count: 12, created_at: '2024-01-01' },
-  { id: '2', name: 'Plumbing', description: 'Plumbing services', is_active: true, display_order: 2, service_count: 8, created_at: '2024-01-02' },
-  { id: '3', name: 'Electrical', description: 'Electrical services', is_active: false, display_order: 3, service_count: 10, created_at: '2024-01-03' },
-];
+const categories: Category[] = [];
 
 export default function CategoriesPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -27,18 +23,18 @@ export default function CategoriesPage() {
 
   const { register, handleSubmit, reset, formState: { errors }, watch } = useForm({
     resolver: zodResolver(categorySchema),
-    defaultValues: { name: '', description: '', is_active: true, display_order: 0 },
+    defaultValues: { name: '', is_active: true },
   });
 
   const openCreate = () => {
     setEditing(null);
-    reset({ name: '', description: '', is_active: true, display_order: 0 });
+    reset({ name: '', is_active: true });
     setDialogOpen(true);
   };
 
   const openEdit = (cat: Category) => {
     setEditing(cat);
-    reset({ name: cat.name, description: cat.description, is_active: cat.is_active, display_order: cat.display_order });
+    reset({ name: cat.name, is_active: cat.is_active });
     setDialogOpen(true);
   };
 
@@ -62,13 +58,11 @@ export default function CategoriesPage() {
   const columnHelper = createColumnHelper<Category>();
   const columns = [
     columnHelper.accessor('name', { header: 'Name', cell: (info) => <span className="font-medium">{info.getValue()}</span> }),
-    columnHelper.accessor('description', { header: 'Description' }),
     columnHelper.accessor('service_count', { header: 'Services', cell: (info) => <Badge variant="primary">{info.getValue()}</Badge> }),
     columnHelper.accessor('is_active', {
       header: 'Status',
       cell: (info) => <Badge variant={info.getValue() ? 'success' : 'danger'}>{info.getValue() ? 'Active' : 'Inactive'}</Badge>,
     }),
-    columnHelper.accessor('display_order', { header: 'Order' }),
     columnHelper.display({
       id: 'actions',
       header: 'Actions',
@@ -97,8 +91,6 @@ export default function CategoriesPage() {
       <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} title={editing ? 'Edit Category' : 'Create Category'} size="md">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <Input label="Name" error={errors.name?.message as string} {...register('name')} />
-          <Input label="Description" error={errors.description?.message as string} {...register('description')} />
-          <Input label="Display Order" type="number" error={errors.display_order?.message as string} {...register('display_order')} />
           <Switch label="Active" checked={watch('is_active')} onChange={(v) => reset({ ...watch(), is_active: v })} />
           <div className="flex justify-end gap-3 pt-4">
             <Button variant="outline" type="button" onClick={() => setDialogOpen(false)}>Cancel</Button>

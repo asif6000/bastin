@@ -8,10 +8,7 @@ import { Heart, Trash2, ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Service } from '@/types';
 
-const wishlisted: Service[] = [
-  { id: '1', name: 'AC Installation', description: 'Professional AC installation service', category_id: '1', price: 1499, discounted_price: 999, duration: 60, image_urls: ['https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400'], tags: [], is_active: true, rating: 4.8, review_count: 234, booking_count: 1200, created_at: '' },
-  { id: '3', name: 'Deep Cleaning', description: 'Complete home deep cleaning', category_id: '4', price: 2999, duration: 120, image_urls: ['https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400'], tags: [], is_active: true, rating: 4.9, review_count: 456, booking_count: 2100, created_at: '' },
-];
+const wishlisted: Service[] = [];
 
 export default function WishlistPage() {
   const [items, setItems] = useState(wishlisted);
