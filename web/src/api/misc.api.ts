@@ -199,6 +199,18 @@ export const miscApi = {
   deleteZone: (id: string) =>
     api.delete(`/areas/${id}`).then((r) => r.data),
 
+  getHeroSlides: (params?: Record<string, string>) =>
+    api.get('/cms/hero-slides', { params }).then((r) => r.data),
+
+  createHeroSlide: (data: { title: string; subtitle?: string; description?: string; image: string; link?: string; displayOrder?: number; isActive?: boolean }) =>
+    api.post('/cms/hero-slides', data).then((r) => r.data),
+
+  updateHeroSlide: (id: string, data: Record<string, unknown>) =>
+    api.put(`/cms/hero-slides/${id}`, data).then((r) => r.data),
+
+  deleteHeroSlide: (id: string) =>
+    api.delete(`/cms/hero-slides/${id}`).then((r) => r.data),
+
   getBlogs: (params?: Record<string, string>) =>
     api.get('/cms/blogs', { params }).then((r) => r.data),
 

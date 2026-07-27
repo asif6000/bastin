@@ -85,6 +85,7 @@ import AdminInvoices from './pages/admin/invoices/InvoicesPage';
 import AdminReviews from './pages/admin/reviews/ReviewsPage';
 import AdminNotifications from './pages/admin/notifications/NotificationsPage';
 import AdminBlogs from './pages/admin/cms/BlogsPage';
+import AdminHeroSlides from './pages/admin/cms/HeroSlidesPage';
 import AdminFaq from './pages/admin/cms/FaqPage';
 import AdminTestimonials from './pages/admin/cms/TestimonialsPage';
 import AdminContacts from './pages/admin/cms/ContactsPage';
@@ -318,6 +319,7 @@ export default function App() {
           <Route path="/admin/invoices" element={<AdminInvoices />} />
           <Route path="/admin/reviews" element={<AdminReviews />} />
           <Route path="/admin/notifications" element={<AdminNotifications />} />
+          <Route path="/admin/hero-slides" element={<AdminHeroSlides />} />
           <Route path="/admin/blogs" element={<AdminBlogs />} />
           <Route path="/admin/faq" element={<AdminFaq />} />
           <Route path="/admin/testimonials" element={<AdminTestimonials />} />

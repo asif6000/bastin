@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion';
-import { Search, Star, Shield, Clock, Award, ChevronRight, Sparkles, Zap, Quote, ArrowRight, ChevronLeft, ChevronDown, CheckCircle, TrendingUp, Users, BadgeCheck, Phone, ZapOff, Wind, Gauge, ShieldCheck } from 'lucide-react';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { Search, Star, Shield, Clock, Award, ChevronRight, Sparkles, Zap, Quote, ArrowRight, ChevronLeft, ChevronDown, CheckCircle, TrendingUp, Users, BadgeCheck, Phone } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { CategoryCard } from '@/components/shared/CategoryCard';
 import { ServiceCard } from '@/components/shared/ServiceCard';
 import { OfferCard } from '@/components/shared/OfferCard';
 import { ReviewCard } from '@/components/shared/ReviewCard';
+import { HeroSlider } from '@/components/shared/HeroSlider';
 import { Button } from '@/components/ui/button';
 import { Footer } from '@/components/layout/Footer';
 import { servicesApi } from '@/api/services.api';
@@ -108,16 +109,12 @@ export default function HomePage() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [servicesVisible, setServicesVisible] = useState(4);
-  const { scrollYProgress } = useScroll();
   const servicesRef = useRef<HTMLDivElement>(null);
   const offersRef = useRef<HTMLDivElement>(null);
   const reviewsRef = useRef<HTMLDivElement>(null);
   const servicesInView = useInView(servicesRef, { once: true, margin: '-100px' });
   const offersInView = useInView(offersRef, { once: true, margin: '-100px' });
   const reviewsInView = useInView(reviewsRef, { once: true, margin: '-100px' });
-
-  const heroParallax = useTransform(scrollYProgress, [0, 0.2], [0, 100]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0.6]);
 
   const [wordIndex, setWordIndex] = useState(0);
 
@@ -160,116 +157,46 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden min-h-[700px] flex items-center">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-900 via-primary-800 to-secondary-900" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary-400/20 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-accent-400/10 via-transparent to-transparent" />
-        <GlowOrb className="h-[500px] w-[500px] bg-primary-400 -top-40 -right-40 opacity-30" />
-        <GlowOrb className="h-[400px] w-[400px] bg-accent-400 -bottom-40 -left-40 opacity-20" />
-        <GlowOrb className="h-[300px] w-[300px] bg-warning/20 top-1/2 left-1/3 opacity-20" />
-        <FloatingParticles />
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')]" />
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-bg dark:from-dark-bg to-transparent" />
-
-        <motion.div
-          style={{ y: heroParallax, opacity: heroOpacity }}
-          className="relative w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 text-sm mb-6 shadow-lg"
-            >
-              <Sparkles className="h-4 w-4 text-warning" />
-              <span>Trusted by 5,000+ happy customers</span>
-              <span className="h-1 w-1 rounded-full bg-white/30" />
-              <span className="text-white/60">Dubai #1 Home Service</span>
-            </motion.div>
-
-            <h1 className="text-5xl sm:text-6xl lg:text-8xl font-black text-white leading-[1.05] mb-6 tracking-tight">
-              Premium Home
-              <br />
-              <span className="bg-gradient-to-r from-primary-200 via-warning to-accent-300 bg-clip-text text-transparent bg-[length:200%] animate-gradient drop-shadow-lg">
-                Services
-              </span>
-            </h1>
-            <p className="text-lg sm:text-xl text-white/70 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Book trusted professionals for all your home service needs.
-              <br className="hidden sm:block" /> Quality service, guaranteed.
-            </p>
-
-            <div className="relative max-w-2xl mx-auto mb-10">
-              <div className="relative">
-                <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && navigate(`/services?search=${searchQuery}`)}
-                  placeholder={`Search "${searchWords[wordIndex]}"`}
-                  className="w-full rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 py-4 pl-14 pr-36 text-white placeholder:text-white/40 text-base focus:outline-none focus:ring-2 focus:ring-primary-400/50 transition-all shadow-xl shadow-black/5"
-                />
-                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                  <motion.div
-                    key={wordIndex}
-                    initial={{ opacity: 0, y: 5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -5 }}
-                    className="hidden sm:block text-xs text-white/30"
-                  >
-                    <AnimatePresence mode="wait">
-                      <motion.span key={wordIndex} className="block text-right">
-                        {searchWords[wordIndex]}
-                      </motion.span>
-                    </AnimatePresence>
-                  </motion.div>
-                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                    <Button
-                      onClick={() => navigate(`/services?search=${searchQuery}`)}
-                      className="bg-gradient-to-r from-primary-500 to-accent-500 hover:from-primary-400 hover:to-accent-400 text-white shadow-lg shadow-primary-500/25 rounded-xl"
-                      size="sm"
-                    >
-                      <Search className="h-4 w-4 mr-1.5" />
-                      Search
-                    </Button>
-                  </motion.div>
-                </div>
-              </div>
+      <section className="relative overflow-hidden">
+        <HeroSlider />
+        <div className="relative -mt-20 z-10 max-w-2xl mx-auto px-4">
+          <div className="relative">
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-white/60" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && navigate(`/services?search=${searchQuery}`)}
+              placeholder={`Search "${searchWords[wordIndex]}"`}
+              className="w-full rounded-2xl bg-white dark:bg-dark-card border border-secondary-200 dark:border-dark-border py-4 pl-14 pr-36 text-secondary-900 dark:text-white placeholder:text-secondary-400 text-base focus:outline-none focus:ring-2 focus:ring-primary-400/50 transition-all shadow-xl"
+            />
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
+              <motion.div
+                key={wordIndex}
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -5 }}
+                className="hidden sm:block text-xs text-secondary-300"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.span key={wordIndex} className="block text-right">
+                    {searchWords[wordIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Button
+                  onClick={() => navigate(`/services?search=${searchQuery}`)}
+                  className="bg-gradient-to-r from-primary-500 to-accent-500 hover:from-primary-400 hover:to-accent-400 text-white shadow-lg shadow-primary-500/25 rounded-xl"
+                  size="sm"
+                >
+                  <Search className="h-4 w-4 mr-1.5" />
+                  Search
+                </Button>
+              </motion.div>
             </div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.2 }}
-              className="flex items-center justify-center gap-6 text-white/50 text-sm flex-wrap"
-            >
-              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-sm border border-white/10">
-                <ShieldCheck className="h-4 w-4 text-accent-400" /> Verified Pros
-              </span>
-              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-sm border border-white/10">
-                <Zap className="h-4 w-4 text-warning" /> Instant Booking
-              </span>
-              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-sm border border-white/10">
-                <CheckCircle className="h-4 w-4 text-accent-400" /> Money-back Guarantee
-              </span>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2"
-        >
-          <ChevronDown className="h-6 w-6 text-white/30" />
-        </motion.div>
+          </div>
+        </div>
       </section>
 
       {/* Benefits Strip */}

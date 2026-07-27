@@ -18,6 +18,7 @@ import reportRoutes from './report.routes';
 import subscriptionRoutes from './subscription.routes';
 import wishlistRoutes from './wishlist.routes';
 import chatRoutes from './chat.routes';
+import uploadRoutes from './upload.routes';
 
 const API_PREFIX = process.env.API_PREFIX || '/api/v1';
 
@@ -35,6 +36,7 @@ const mountRoutes = (app: Express): void => {
   app.use(`${API_PREFIX}/reviews`, reviewRoutes);
   app.use(`${API_PREFIX}/notifications`, notificationRoutes);
   app.use(`${API_PREFIX}/cms`, cmsRoutes);
+  app.use(`${API_PREFIX}/upload`, uploadRoutes);
   app.use(`${API_PREFIX}/areas`, areaRoutes);
   app.use(`${API_PREFIX}/settings`, settingRoutes);
   app.use(`${API_PREFIX}/reports`, reportRoutes);

@@ -179,6 +179,50 @@ export const deleteTestimonial = async (req: AuthRequest, res: Response): Promis
   }
 };
 
+// HERO SLIDE CONTROLLERS
+export const createHeroSlide = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const slide = await prisma.heroSlide.create({ data: req.body });
+    sendSuccess(res, slide, 'Hero slide created', 201);
+  } catch (error: any) { logger.error(`Create hero slide error: ${error.message}`); sendError(res, error.message); }
+};
+
+export const getHeroSlides = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const activeOnly = req.query.active !== 'false';
+    const slides = await prisma.heroSlide.findMany({
+      where: activeOnly ? { isActive: true } : {},
+      orderBy: { displayOrder: 'asc' },
+    });
+    sendSuccess(res, slides, 'Hero slides fetched');
+  } catch (error: any) { logger.error(`Get hero slides error: ${error.message}`); sendError(res, error.message); }
+};
+
+export const updateHeroSlide = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const slide = await prisma.heroSlide.update({
+      where: { id: req.params.id },
+      data: req.body,
+    });
+    if (!slide) { sendError(res, 'Hero slide not found', 404); return; }
+    sendSuccess(res, slide, 'Hero slide updated');
+  } catch (error: any) {
+    if (error.code === 'P2025') { sendError(res, 'Hero slide not found', 404); return; }
+    logger.error(`Update hero slide error: ${error.message}`); sendError(res, error.message);
+  }
+};
+
+export const deleteHeroSlide = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const slide = await prisma.heroSlide.delete({ where: { id: req.params.id } });
+    if (!slide) { sendError(res, 'Hero slide not found', 404); return; }
+    sendSuccess(res, null, 'Hero slide deleted');
+  } catch (error: any) {
+    if (error.code === 'P2025') { sendError(res, 'Hero slide not found', 404); return; }
+    logger.error(`Delete hero slide error: ${error.message}`); sendError(res, error.message);
+  }
+};
+
 // CONTACT MESSAGE CONTROLLERS
 export const createContactMessage = async (req: Request, res: Response): Promise<void> => {
   try {

@@ -91,6 +91,7 @@ const menuItems: MenuItem[] = [
   { label: 'Notifications', icon: NotificationsIcon, href: '/admin/notifications' },
   {
     label: 'CMS', icon: ArticleIcon, children: [
+      { label: 'Hero Slider', href: '/admin/hero-slides' },
       { label: 'Blogs', href: '/admin/blogs' },
       { label: 'FAQ', href: '/admin/faq' },
       { label: 'Testimonials', href: '/admin/testimonials' },

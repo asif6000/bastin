@@ -17,6 +17,10 @@ import {
   getTestimonials,
   updateTestimonial,
   deleteTestimonial,
+  createHeroSlide,
+  getHeroSlides,
+  updateHeroSlide,
+  deleteHeroSlide,
   getContactMessages,
   replyContactMessage,
   createContactMessage,
@@ -77,6 +81,19 @@ router.post('/testimonials', authenticate, authorize('super_admin', 'admin'), va
 router.get('/testimonials', getTestimonials);
 router.put('/testimonials/:id', authenticate, authorize('super_admin', 'admin'), validateBody(testimonialSchema.partial()), updateTestimonial);
 router.delete('/testimonials/:id', authenticate, authorize('super_admin', 'admin'), deleteTestimonial);
+
+router.get('/hero-slides', getHeroSlides);
+router.post('/hero-slides', authenticate, authorize('super_admin', 'admin'), validateBody(z.object({
+  title: z.string().min(1).max(200),
+  subtitle: z.string().optional().default(''),
+  description: z.string().optional().default(''),
+  image: z.string().min(1),
+  link: z.string().optional().default(''),
+  displayOrder: z.number().optional().default(0),
+  isActive: z.boolean().optional().default(true),
+})), createHeroSlide);
+router.put('/hero-slides/:id', authenticate, authorize('super_admin', 'admin'), updateHeroSlide);
+router.delete('/hero-slides/:id', authenticate, authorize('super_admin', 'admin'), deleteHeroSlide);
 
 router.post('/contact', createContactMessage);
 router.get('/contact-messages', authenticate, authorize('super_admin', 'admin'), getContactMessages);
